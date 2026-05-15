@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programa Envelhecer Ativo</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background-image: url("fundo.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color:#333;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0.78);
+      z-index:-1;
+    }
+
+    /* HEADER */
+
+    header{
+      background: linear-gradient(90deg, #6ba58c, #8fc9b0);
+      color:white;
+      padding:20px;
+      position:relative;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .topo{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .texto-header{
+      flex:1;
+    }
+
+    header h1{
+      font-size:2.5rem;
+      margin-bottom:10px;
+    }
+
+    .texto-header p{
+      font-size:1.1rem;
+    }
+
+    .logo{
+      width:180px;
+      max-width:100%;
+    }
+
+    /* MENU BOTÃO */
+
+    .menu-btn{
+      font-size:30px;
+      cursor:pointer;
+      position:absolute;
+      top:20px;
+      left:20px;
+      color:white;
+    }
+
+    /* MENU LATERAL */
+
+    .sidebar{
+      height:100%;
+      width:0;
+      position:fixed;
+      top:0;
+      left:0;
+      background-color:#5f8f7b;
+      overflow-x:hidden;
+      transition:0.4s;
+      padding-top:60px;
+      z-index:1000;
+      box-shadow:2px 0 10px rgba(0,0,0,0.15);
+    }
+
+    .sidebar a{
+      padding:15px 25px;
+      text-decoration:none;
+      font-size:18px;
+      color:white;
+      display:block;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .sidebar a:hover{
+      background:#7fb29b;
+    }
+
+    .close-btn{
+      position:absolute;
+      top:10px;
+      right:20px;
+      font-size:35px;
+      cursor:pointer;
+      color:white;
+    }
+
+    /* CONTEÚDO DAS PÁGINAS */
+
+    .pagina{
+      display:none;
+      max-width:600px;
+      margin:40px auto;
+      background:rgba(255,255,255,0.96);
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .pagina h2{
+      margin-bottom:20px;
+      color:#5f8f7b;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border:1px solid #cfd8d3;
+      border-radius:8px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus{
+      border-color:#7fb29b;
+      box-shadow:0 0 5px rgba(127,178,155,0.4);
+    }
+
+    button{
+      background:#6ba58c;
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#5a9079;
+    }
+
+    /* MENU SUPERIOR */
+
+    nav{
+      background-color:rgba(255,255,255,0.95);
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      padding:15px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.08);
+      flex-wrap: wrap;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#5f8f7b;
+      font-weight:bold;
+      padding:10px 18px;
+      border-radius:8px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      background-color:#6ba58c;
+      color:white;
+    }
+
+    /* CARDS */
+
+    .container{
+      max-width:1100px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.95);
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      transition:0.3s;
+      backdrop-filter: blur(3px);
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card h2{
+      color:#5f8f7b;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:1.6;
+    }
+
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      background:#6ba58c;
+      color:white;
+      padding:10px 15px;
+      border-radius:8px;
+      margin-top:15px;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#5a9079;
+    }
+
+    /* RODAPÉ */
+
+    footer{
+      background:#6ba58c;
+      color:white;
+      text-align:center;
+      padding:15px;
+      margin-top:40px;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:768px){
+
+      .topo{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      header h1{
+        font-size:2rem;
+      }
+
+      .logo{
+        width:140px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU LATERAL -->
+
+  <div id="sidebar" class="sidebar">
+
+    <span class="close-btn" onclick="fecharMenu()">&times;</span>
+
+    <a onclick="mostrarPagina('inicio')">🏠 Página Inicial</a>
+
+    <a onclick="mostrarPagina('cadastro')">📝 Cadastro</a>
+
+    <a onclick="mostrarPagina('profissional')">👨‍⚕️ Acesso Profissional</a>
+
+    <a onclick="mostrarPagina('paciente')">🧑 Acesso Paciente</a>
+
+    <a onclick="mostrarPagina('config')">⚙️ Configurações da Conta</a>
+
+    <a onclick="mostrarPagina('ouvidoria')">📞 Ouvidoria</a>
+
+    <a onclick="mostrarPagina('idioma')">🌎 Idioma</a>
+
+    <a onclick="mostrarPagina('sobre')">ℹ️ Sobre</a>
+
+  </div>
+
+  
+
+  <header>
+
+    <span class="menu-btn" onclick="abrirMenu()">☰</span>
+
+    <div class="topo">
+
+      <div class="texto-header">
+        <h1>Programa Envelhecer Ativo</h1>
+        <p>Promovendo saúde, bem-estar e qualidade de vida.</p>
+      </div>
+
+      <img src="logo.jpeg" alt="Logo" class="logo">
+
+    </div>
+
+  </header>
+
+  <!-- MENU SUPERIOR -->
+
+  <nav>
+    <a href="#parcerias">Parcerias</a>
+    <a href="#anamnese">Anamnese</a>
+    <a href="#links">Links Rápidos</a>
+    <a href="#profissionais">Profissionais</a>
+  </nav>
+
+  <!-- PÁGINAS -->
+
+  <div class="pagina" id="cadastro">
+
+    <h2>Cadastro</h2>
+
+    <input type="text" placeholder="Nome Completo">
+    <input type="text" placeholder="CPF">
+    <input type="text" placeholder="Número de Telefone">
+    <input type="email" placeholder="E-mail">
+
+    <button>Cadastrar</button>
+
+  </div>
+
+  <div class="pagina" id="profissional">
+
+    <h2>Acesso Profissional</h2>
+
+    <input type="text" placeholder="Login">
+    <input type="password" placeholder="Senha">
+
+    <button>Entrar</button>
+
+  </div>
+
+  <div class="pagina" id="paciente">
+
+    <h2>Acesso Paciente</h2>
+
+    <input type="text" placeholder="Login">
+    <input type="password" placeholder="Senha">
+
+    <button>Entrar</button>
+
+  </div>
+
+  <div class="pagina" id="config">
+
+    <h2>Configurações da Conta</h2>
+
+    <p>Área de configurações do usuário.</p>
+
+  </div>
+
+  <div class="pagina" id="ouvidoria">
+
+    <h2>Ouvidoria</h2>
+
+    <p>Entre em contato para sugestões, elogios ou reclamações.</p>
+
+  </div>
+
+  <div class="pagina" id="idioma">
+
+    <h2>Idioma</h2>
+
+    <p>Português | English | Español</p>
+
+  </div>
+
+  <div class="pagina" id="sobre">
+
+    <h2>Sobre</h2>
+
+    <p>
+      O Programa Envelhecer Ativo promove saúde,
+      qualidade de vida e bem-estar para pessoas da melhor idade.
+    </p>
+
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+
+  <main class="container" id="inicio">
+
+    <div class="cards">
+
+      <section class="card" id="parcerias">
+
+        <h2>Parcerias</h2>
+
+        <p>
+          Área destinada às instituições parceiras do programa.
+        </p>
+
+        <a href="#" class="btn">Acessar</a>
+
+      </section>
+
+      <section class="card" id="anamnese">
+
+        <h2>Anamnese</h2>
+
+        <p>
+          Formulários de acompanhamento da saúde dos participantes.
+        </p>
+
+        <a href="#" class="btn">Preencher</a>
+
+      </section>
+
+      <section class="card" id="links">
+
+        <h2>Links Rápidos</h2>
+
+        <p>
+          Documentos e acessos importantes do sistema.
+        </p>
+
+        <a href="#" class="btn">Abrir</a>
+
+      </section>
+
+      <section class="card" id="profissionais">
+
+        <h2>Profissionais</h2>
+
+        <p>
+          Área exclusiva para profissionais vinculados ao programa.
+        </p>
+
+        <a href="#" class="btn">Entrar</a>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  
+
+  <footer>
+    <p>© 2026 - Programa Envelhecer Ativo</p>
+  </footer>
+
+ 
+
+  <script>
+
+    function abrirMenu(){
+      document.getElementById("sidebar").style.width = "300px";
+    }
+
+    function fecharMenu(){
+      document.getElementById("sidebar").style.width = "0";
+    }
+
+    function mostrarPagina(id){
+
+      let paginas = document.querySelectorAll(".pagina");
+
+      paginas.forEach(function(pagina){
+        pagina.style.display = "none";
+      });
+
+      document.getElementById(id).style.display = "block";
+
+      fecharMenu();
+    }
+
+  </script>
+
+</body>
+</html>
